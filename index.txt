@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yves Enrico R. Pastorizo | Resume</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #eef6ee;
+      color: #333;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 1rem;
+    }
+    header {
+      background-color: #2e7d32;
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+    header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+    header h1 { margin: 0; font-size: 2.2rem; }
+    header p { font-size: 1.1rem; opacity: 0.9; }
+    section {
+      background: #fff;
+      border-radius: 8px;
+      margin: 1rem 0;
+      padding: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #388e3c;
+      margin-bottom: 0.5rem;
+      border-bottom: 2px solid #c8e6c9;
+      padding-bottom: 0.2rem;
+    }
+    ul { padding-left: 1.2rem; }
+    ul li {
+      margin-bottom: 0.4rem;
+      transition: color 0.3s;
+    }
+    ul li:hover {
+      color: #2e7d32;
+    }
+    .contact input, .contact textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0 1rem;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    .contact button, .comment-section button {
+      display: inline-block;
+      background: #388e3c;
+      color: #fff;
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .contact button:hover, .comment-section button:hover {
+      background: #2e7d32;
+    }
+    @media(max-width:600px){
+      header img { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Yves Enrico R. Pastorizo</h1>
+      <p>3rd Year IT Student | Designer & Aspiring Web Developer</p>
+      <!-- Uncomment below and replace with your image file -->
+      <!-- <img src="profile.jpg" alt="Profile Picture" /> -->
+    </header>
+
+    <section>
+      <h2>About Me</h2>
+      <p>I’m a third-year Information Technology student at Dominican College of Tarlac, passionate about combining design and development. I enjoy crafting clean, user-friendly interfaces and modern web layouts. I aspire to become a full-stack developer with a strong visual design sense.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul>
+        <li>B.S. Information Technology – 3rd Year, Dominican College of Tarlac</li>
+        <li>Web Development Bootcamp – Certificate, 2024</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML5, CSS3, JavaScript</li>
+        <li>Responsive Design (Flexbox, Media Queries)</li>
+        <li>Basic PHP & MySQL</li>
+        <li>UI/UX Design Principles</li>
+        <li>Figma / Canva / Visual Design Tools</li>
+        <li>Teamwork, Communication & Creative Thinking</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects & Experience</h2>
+      <ul>
+        <li>Portfolio Website – student-focused UI with green accents and hover transitions</li>
+        <li>JavaScript Weather App – interactive and responsive interface</li>
+        <li>IT Lab Assistant – troubleshooting and assisting peers</li>
+        <li>Freelance Logo Designs – brand concept and design for local clients</li>
+      </ul>
+    </section>
+
+    <section class="contact">
+      <h2>Contact Me</h2>
+      <label>Email:</label>
+      <input type="email" placeholder="yves@example.com" />
+      <label>Message:</label>
+      <textarea rows="4" placeholder="Your message..."></textarea>
+      <button onclick="alert('Message sent!')">Send</button>
+    </section>
+
+    <section class="comment-section">
+      <h2>Comments</h2>
+      <input type="text" id="commenterName" placeholder="Your name" />
+      <textarea id="commentText" rows="3" placeholder="Leave a comment..."></textarea>
+      <button onclick="submitComment()">Submit</button>
+      <div id="commentsDisplay"></div>
+    </section>
+
+    <section style="text-align:center;">
+      <button onclick="downloadResume()">Download Resume</button>
+    </section>
+  </div>
+
+  <script>
+    function submitComment(){
+      const name = document.getElementById('commenterName').value;
+      const text = document.getElementById('commentText').value;
+      if(name && text){
+        const p = document.createElement('p');
+        p.innerHTML = <strong>${name}</strong>: ${text};
+        document.getElementById('commentsDisplay').appendChild(p);
+        document.getElementById('commenterName').value = '';
+        document.getElementById('commentText').value = '';
+      }
+    }
+    function downloadResume(){
+      alert('Link to a PDF or add functionality to generate PDF as needed.');
+    }
+  </script>
+</body>
+</html>
